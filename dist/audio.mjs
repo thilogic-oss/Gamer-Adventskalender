@@ -1,0 +1,7 @@
+export class Audio {
+ constructor(){this.enabled=false;this.ctx=null;this.lastNote=0;this.note=0;}
+ toggle(){this.enabled=!this.enabled;if(this.enabled){try{this.ctx??=new (window.AudioContext||window.webkitAudioContext)();this.ctx.resume();this.tone(523,.5,.08);}catch{this.enabled=false;}}return this.enabled;}
+ tone(freq,duration=.18,volume=.05,type='sine',delay=0){if(!this.enabled||!this.ctx)return;const t=this.ctx.currentTime+delay;const osc=this.ctx.createOscillator(),gain=this.ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(volume,t+.015);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(gain);gain.connect(this.ctx.destination);osc.start(t);osc.stop(t+duration+.01);}
+ effect(kind){if(kind==='star'){[880,1108.7,1318.5].forEach((f,i)=>this.tone(f,.4,.06,'sine',i*.075));}else if(kind==='phase'){this.tone(330,.22,.05,'triangle');this.tone(660,.4,.035,'sine',.04);}else if(kind==='jump')this.tone(370,.12,.028,'sine');else if(kind==='bounce'){this.tone(260,.16,.045,'triangle');this.tone(620,.3,.04,'sine',.08);}else if(kind==='checkpoint')this.tone(740,.8,.06);else if(kind==='death')this.tone(164,.32,.045);else if(kind==='win')[523,659,784,1046].forEach((f,i)=>this.tone(f,1,.06,'sine',i*.14));}
+ ambient(time){if(!this.enabled||time-this.lastNote<2.8)return;this.lastNote=time;const seq=[261.63,392,329.63,523.25,440,329.63,293.66,392,261.63,523.25,392,329.63];this.tone(seq[this.note++%seq.length],2.7,.018);this.tone(130.81,2.8,.01);}
+}

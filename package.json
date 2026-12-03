@@ -1,0 +1,11 @@
+{
+  "name": "gamer-adventskalender",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-pages.mjs"
+  }
+}

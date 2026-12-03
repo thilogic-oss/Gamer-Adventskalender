@@ -1,0 +1,76 @@
+// Each door has its own rules, win condition, ability, scenery and keepsake.
+export const ADVENTURES = [
+ {mode:'dash',title:'Der Sternenexpress',genre:'Dash & Präzision',icon:'ϟ',accent:'#8ee4e9',biome:0,ability:'Sternen-Dash',objective:'Durchbrich die drei Kristallsiegel.',intro:'Dein Schal knistert. Heute bist du schneller als ein fallender Stern.',tip:'E: in Blickrichtung dashen. Damit zersplittern die türkisfarbenen Siegel.',reward:'Ein Splitter Sternenstaub',scene:'crystal'},
+ {mode:'portal',title:'Die unmögliche Post',genre:'Portalrätsel',icon:'◎',accent:'#c9a3ff',biome:1,ability:'Raumsprung',objective:'Benutze beide Portalpaare und finde den Ausgang.',intro:'Die Winterpost hat den Raum falsch gefaltet. Eine Tür führt heute ganz woanders hin.',tip:'Laufe in die bunten Portale. E teleportiert dich zurück zum zuletzt benutzten Ausgang.',reward:'Eine unmögliche Postkarte',scene:'portal'},
+ {mode:'chase',title:'Nicht zurückschauen',genre:'Lawinenflucht',icon:'≋',accent:'#eea3ae',biome:4,ability:'Flucht-Dash',objective:'Entkomme der heranrollenden Lawine.',intro:'Erst hörst du ein Flüstern. Dann bebt der ganze Berg. Jetzt zählt jeder Sprung.',tip:'Die Lawine kommt von links! E gibt dir einen kurzen Geschwindigkeitsschub.',reward:'Ein mutiger Schneeball',scene:'storm'},
+ {mode:'gravity',title:'Der Himmel steht Kopf',genre:'Schwerkraft-Rätsel',icon:'↕',accent:'#cfb2ff',biome:1,ability:'Schwerkraft kippen',objective:'Sammle beide Himmelsrunen – oben und unten.',intro:'Jemand hat die Schwerkraft verkehrt herum aufgehängt. Gut, dass du heute den Schalter hast.',tip:'E kehrt die Schwerkraft um. Die violetten Decken sind ebenfalls begehbar.',reward:'Ein verkehrter Kompass',scene:'space'},
+ {mode:'sled',title:'Schlitten ohne Bremse',genre:'Arcade-Rennen',icon:'▰',accent:'#9adeef',biome:4,ability:'Kurz bremsen',objective:'Erreiche das Ziel auf deinem selbstfahrenden Schlitten.',intro:'Dieser Schlitten gehört angeblich einem Rentier mit Geschwindigkeitsproblem.',tip:'Du fährst automatisch. Leertaste: springen. E: kurz abbremsen.',reward:'Ein roter Schlitten',scene:'rail'},
+ {mode:'rewind',title:'Die gestohlene Sekunde',genre:'Zeitmanipulation',icon:'↶',accent:'#c5a5f4',biome:3,ability:'Zeit zurückdrehen',objective:'Sammle drei Uhrfedern zwischen den Zeitwächtern.',intro:'Der Uhrmacher hat dir drei Sekunden geliehen. Gib sie lieber nicht zurück.',tip:'E spult deinen Weg bis zu drei Sekunden zurück. Gesammelte Uhrfedern bleiben bei dir.',reward:'Eine Sekunde in einer Flasche',scene:'clock'},
+ {mode:'pogo',title:'Die hüpfende Garde',genre:'Pogo & Gegner',icon:'♟',accent:'#f2b1c8',biome:0,ability:'Sternensturz',objective:'Hüpfe auf alle drei Schneewächter.',intro:'Die Wachen lassen niemanden durch. Sie haben nur nicht mit einem Fuchs von oben gerechnet.',tip:'Lande auf den Schneewächtern. E schleudert dich nach unten; der Treffer katapultiert dich hoch.',reward:'Eine winzige Wachmütze',scene:'garden'},
+ {mode:'blaster',title:'Schneeballschlacht!',genre:'Laufen & Schießen',icon:'✹',accent:'#f4c27e',biome:3,ability:'Schneeball werfen',objective:'Triff drei rote Kristallziele mit Schneebällen.',intro:'Heute liefert Lumi keine Post. Heute liefert Lumi Schneebälle.',tip:'E wirft einen Schneeball in Blickrichtung. Triff die drei roten Ziele.',reward:'Ein niemals schmelzender Schneeball',scene:'candy'},
+ {mode:'glide',title:'Der Wolkenwal',genre:'Gleiten & Aufwinde',icon:'♧',accent:'#a6e6db',biome:2,ability:'Schirm öffnen / schließen',objective:'Sammle die zwei Windglocken über den weiten Schluchten.',intro:'Ein riesiger Wal zieht seine Kreise durch die Wolken. Dein kleiner Schirm will hinterher.',tip:'E öffnet den Gleitschirm. Türkise Aufwinde tragen dich nach oben.',reward:'Eine Feder vom Wolkenwal',scene:'sky'},
+ {mode:'rhythm',title:'Die Nacht hat Takt',genre:'Rhythmus-Platformer',icon:'♫',accent:'#ef9bd7',biome:3,ability:'Beat festhalten',objective:'Erreiche die Laterne über pulsierende Taktplattformen.',intro:'Die Sterne haben eine Band gegründet. Ihre Bühne verschwindet leider zwischen den Takten.',tip:'Pinke Plattformen wechseln im Takt. E hält den aktuellen Beat kurz fest. Der Ring zeigt den Takt.',reward:'Eine leise Spieluhr',scene:'music'},
+ {mode:'keys',title:'Das verschlossene Schloss',genre:'Schlüsselsuche',icon:'⚿',accent:'#edca82',biome:4,ability:'Schlüsselspürsinn',objective:'Finde alle drei Schlüssel für das große Tor.',intro:'Drei Schlüssel. Ein Tor. Und ein Schloss, das seine Geheimnisse gern versteckt.',tip:'Sammle die drei goldenen Schlüssel. E zeigt dir die Richtung zum nächsten.',reward:'Der vierte Schlüssel',scene:'castle'},
+ {mode:'grapple',title:'Fang einen Stern',genre:'Greifhaken-Parcours',icon:'⌁',accent:'#9ce3ce',biome:2,ability:'Sternenhaken',objective:'Benutze den Haken an drei verschiedenen Sternankern.',intro:'Warum einen Stern wünschen, wenn man sich einfach an ihm festhalten kann?',tip:'E hakt dich am nächsten Sternanker vor dir ein. Noch einmal E löst den Haken.',reward:'Ein Haken aus Mondlicht',scene:'sky'},
+ {mode:'stealth',title:'Psst. Der Wald schläft.',genre:'Schleichen & Tarnen',icon:'◐',accent:'#92c4c0',biome:0,ability:'Unsichtbar werden',objective:'Stiehl die drei Mondmünzen, ohne im Suchlicht zu bleiben.',intro:'Die Nachtwächter sind wach. Dein Schatten kann heute aber allein weiterlaufen.',tip:'Suchkegel meiden! E macht dich kurz unsichtbar. Ist die Alarmleiste voll, geht es zum Checkpoint.',reward:'Ein lautloses Glöckchen',scene:'forest'},
+ {mode:'magnet',title:'Nord sucht Süd',genre:'Magnet-Physik',icon:'⊕',accent:'#f2ac9c',biome:1,ability:'Magnetfeld umpolen',objective:'Sammle drei schwebende Magnetkerne.',intro:'Ein Magnetsturm hat die Inseln auseinandergezogen. Vielleicht zieht er dich ja wieder zusammen.',tip:'E schaltet dein Magnetfeld ein oder aus. Aktive Magnetsterne ziehen dich an.',reward:'Ein Herz mit zwei Polen',scene:'machine'},
+ {mode:'ice',title:'Ein Weg aus dünnem Eis',genre:'Bauen in der Luft',icon:'❄',accent:'#baedf4',biome:4,ability:'Eisbrücke erschaffen',objective:'Erschaffe mindestens zwei Eisplattformen und erreiche das Ziel.',intro:'Hier war noch nie ein Weg. Du hast allerdings vier Portionen Winter in der Tasche.',tip:'E baut direkt unter dir eine Eisplattform. Vier Ladungen; Laternen füllen sie wieder auf.',reward:'Ein Stück ungebrochener Winter',scene:'ice'},
+ {mode:'boss',title:'Der König der Schneekugeln',genre:'Bosskampf',icon:'♛',accent:'#eaaa9b',biome:4,ability:'Schneeball werfen',objective:'Triff den Schneekönig sechsmal und weiche seinen Kugeln aus.',intro:'Er ist riesig. Er ist beleidigt. Und er hält deinen Schal für eine Herausforderung.',tip:'E wirft Schneebälle. Ziele auf den roten Kern. Spring über die gegnerischen Kugeln.',reward:'Eine viel zu große Krone',scene:'arena'},
+ {mode:'echo',title:'Zwei Füchse, ein Gedanke',genre:'Echo-Rätsel',icon:'♊',accent:'#bdb5f5',biome:1,ability:'Lichtecho abstellen',objective:'Aktiviere alle drei Paare von Bodenplatten.',intro:'Heute bist du nicht allein. Dein Lichtecho kann sogar dort warten, wo du schon längst weg bist.',tip:'Stell dich auf eine runde Platte und drücke E. Dein Echo bleibt dort, während du die zweite Platte erreichst.',reward:'Ein Foto von euch beiden',scene:'mirror'},
+ {mode:'firefly',title:'Das verlorene Sternenvolk',genre:'Sammeln & Begleiten',icon:'✺',accent:'#e4dc93',biome:0,ability:'Glühwürmchen rufen',objective:'Bring sechs Glühwürmchen zur großen Laterne.',intro:'Sechs kleine Lichter haben den Anschluss verloren. Heute bist du ihre Sternenkarte.',tip:'E ruft Glühwürmchen in deiner Nähe. Die geretteten Lichter folgen dir bis zum Ziel.',reward:'Ein Stern, der deinen Namen kennt',scene:'forest'},
+ {mode:'swim',title:'Unter dem gefrorenen See',genre:'Unterwasser-Abenteuer',icon:'◌',accent:'#7ee2dc',biome:2,ability:'Blasen-Boost',objective:'Finde drei Perlen und achte auf deinen Luftvorrat.',intro:'Unter dem Eis ist der Winter erstaunlich lebendig. Und erstaunlich tief.',tip:'Leertaste lässt dich schwimmen. E gibt Auftrieb. Große Luftblasen füllen deine Luft auf.',reward:'Eine Perle aus Winterwasser',scene:'underwater'},
+ {mode:'descent',title:'Ein Fall für Lumi',genre:'Vertikaler Abstieg',icon:'⋮',accent:'#d7acdf',biome:1,ability:'Sternensturz',objective:'Erreiche den Boden des endlosen Glockenturms.',intro:'Der Fahrstuhl ist außer Betrieb. Zum Glück ist die Schwerkraft heute zuverlässig.',tip:'Falle von Insel zu Insel. E beschleunigt den Sturz. Mit einem Sprung fängst du dich ab.',reward:'Ein Echo vom Grund der Welt',scene:'tower'},
+ {mode:'lasers',title:'Die eingefrorene Maschine',genre:'Timing & Zeitstopp',icon:'⌛',accent:'#f6aa9c',biome:3,ability:'Zeit anhalten',objective:'Hole drei Reaktorkerne zwischen den Lichtschranken.',intro:'Diese Maschine baut den nächsten Morgen. Sie hat nur vergessen, Pausen zu machen.',tip:'Rote Laser sind gefährlich. E friert die Maschine kurz ein – nutze einen sicheren Moment.',reward:'Ein ganz kleiner Morgen',scene:'machine'},
+ {mode:'tower',title:'Höher als der Winter',genre:'Aufstieg gegen die Flut',icon:'♜',accent:'#f4b77b',biome:5,ability:'Sternenhaken',objective:'Erklimme den Turm, bevor die Sternenflut dich erreicht.',intro:'Unter dir steigt flüssiges Sternenlicht. Über dir wartet der letzte freie Himmel.',tip:'Immer weiter nach oben! E zieht dich zum nächsten Sternanker. Laternen sichern deinen Aufstieg.',reward:'Eine Stufe bis zum Himmel',scene:'tower'},
+ {mode:'dark',title:'Wenn alle Lichter ausgehen',genre:'Dunkelheit & Leuchtfeuer',icon:'☾',accent:'#c9b9f4',biome:0,ability:'Leuchtfackel entzünden',objective:'Entzünde drei Leuchtfeuer mit deiner Fackel.',intro:'Die Nacht hat das letzte Licht verschluckt. Bis auf den kleinen Funken in deiner Hand.',tip:'E erhellt die Umgebung, vertreibt Schatten und entzündet nahe Leuchtfeuer.',reward:'Der allererste Funke',scene:'dark'},
+ {mode:'finale',title:'Ein Wunder kommt selten allein',genre:'Das große Finale',icon:'✦',accent:'#f4d28e',biome:5,ability:'Wunderkraft',objective:'Sammle drei Festglocken und besiege den letzten Schneewächter.',intro:'Alle Wege führen heute nach Hause. Aber der Winter hat noch eine letzte Überraschung aufgehoben.',tip:'Deine E-Kraft wechselt unterwegs: Dash, Sternenhaken, dann Schneebälle. Das HUD zeigt deine aktuelle Kraft.',reward:'Ein Winter voller Wunder',scene:'festival'}
+];
+
+export function remixLevels(base){return base.map((source,i)=>{
+ const a=ADVENTURES[i],l={...source,...a,tip:a.tip,platforms:source.platforms.map(p=>({...p,phase:0})),wind:0,height:720};
+ const mode=a.mode;
+ if(['dash','chase','portal','blaster','keys','rewind','stealth','firefly','dark','lasers','magnet','pogo','echo'].includes(mode))l.platforms=l.platforms.map(p=>({...p,special:''}));
+ if(mode==='dash')l.platforms[0].w=260;
+ if(mode==='sled')l.platforms=l.platforms.map(p=>({...p,y:510+(p.id%3)*15,w:p.id===0?240:180,special:''}));
+ if(['glide','grapple','ice'].includes(mode)){
+  let x=0;l.platforms=l.platforms.slice(0,9).map((p,j)=>{const q={...p,x,y:460+(j%3)*24,w:j===0||j===8?240:145,special:''};x+=q.w+(mode==='glide'?235:mode==='grapple'?210:190);return q;});
+ }
+ if(mode==='rhythm')l.platforms=l.platforms.map(p=>({...p,special:p.id>0&&p.id%4!==0&&p.id<l.platforms.length-1?'r':'',rhythm:p.id%2}));
+ if(mode==='gravity'){
+  l.platforms=l.platforms.map(p=>({...p,y:550,special:''}));
+  const ceilings=[{x:0,y:145,w:650},{x:720,y:145,w:680},{x:1470,y:145,w:650}];l.ceilings=ceilings;
+ }
+ if(mode==='swim')l.platforms=l.platforms.map(p=>({...p,y:605,w:p.w+35,special:''}));
+ if(mode==='boss'){
+  l.platforms=[{x:0,y:565,w:940,h:28,phase:0,special:'',id:0},{x:170,y:435,w:150,h:25,phase:0,special:'',id:1},{x:440,y:370,w:145,h:25,phase:0,special:'',id:2},{x:650,y:445,w:140,h:25,phase:0,special:'',id:3}];l.boss={x:780,y:500,hp:6,maxHp:6};
+ }
+ if(['descent','tower'].includes(mode)){
+  l.height=3440;l.platforms=Array.from({length:18},(_,j)=>({x:[80,370,650,420,130,390][j%6],y:mode==='descent'?300+j*165:3160-j*160,w:j===0||j===17?250:210,h:26,phase:0,special:j%5===3?'m':'',checkpoint:j>0&&j%4===0,id:j}));
+ }
+ if(mode==='finale'){l.platforms=l.platforms.map(p=>({...p,special:p.id%5===3?'b':'',phase:0}));const end=l.platforms.at(-1);end.w=600;l.boss={x:end.x+390,y:end.y-60,hp:4,maxHp:4};}
+ for(const p of l.platforms)if(p.checkpoint)p.special='';
+ const last=l.platforms.at(-1);l.width=['descent','tower'].includes(mode)?1060:Math.max(...l.platforms.map(p=>p.x+p.w))+140;
+ l.goal={x:last.x+last.w-65,y:last.y};
+ const idx=[Math.max(1,Math.floor(l.platforms.length*.23)),Math.floor(l.platforms.length*.55),l.platforms.length-2];
+ l.stars=idx.map((j,k)=>({x:l.platforms[j].x+l.platforms[j].w*.55,y:l.platforms[j].y-65,id:k}));
+ l.objects=[];l.hazards=[];l.anchors=[];l.portals=[];l.plates=[];
+ const obj=(j,kind,k=0)=>{const p=l.platforms[j];return {x:p.x+p.w*.5,y:p.y-32,kind,id:k};};
+ const picks=mode==='boss'?[]:idx;
+ const objectKinds={dash:'seal',gravity:'rune',rewind:'spring',blaster:'target',keys:'key',stealth:'coin',magnet:'core',swim:'pearl',lasers:'reactor',dark:'beacon',finale:'bell'};
+ if(objectKinds[mode])l.objects=picks.map((j,k)=>obj(j,objectKinds[mode],k));
+ if(mode==='gravity')l.objects=[{x:490,y:190,kind:'rune',id:0},{x:1200,y:515,kind:'rune',id:1}];
+ if(mode==='glide'){l.objects=[obj(3,'windbell',0),obj(6,'windbell',1)];l.updrafts=l.platforms.slice(0,-1).map(p=>({x:p.x+p.w+90,y:120,w:65,h:570}));}
+ if(['grapple','tower','finale'].includes(mode))l.anchors=l.platforms.slice(1).map((p,j)=>({x:p.x+p.w*.45,y:p.y-150,id:j}));
+ if(mode==='magnet')l.anchors=l.platforms.slice(1).map((p,j)=>({x:p.x+p.w*.5,y:p.y-125,id:j}));
+ if(mode==='firefly')l.objects=[1,2,3,5,6,8].map((j,k)=>obj(Math.min(j,l.platforms.length-2),'firefly',k));
+ if(mode==='portal')l.portals=[[1,4],[5,l.platforms.length-2]].flatMap(([from,to],pair)=>[from,to].map((j,k)=>({...obj(j,'portal',pair*2+k),pair,to:pair*2+1-k,color:k?'#eabb77':'#a899f5'})));
+ if(mode==='echo')l.plates=[1,3,5].flatMap((j,k)=>[j,j+1].map((pi,side)=>({...obj(pi,'plate',k*2+side),pair:k,side})));
+ if(mode==='pogo')l.hazards=idx.map((j,k)=>{const index=l.platforms[j].checkpoint?j-1:j;return {...obj(index,'guard',k),baseX:obj(index,'guard').x,r:21};});
+ if(['chase','rewind','stealth','lasers','dark','finale','sled'].includes(mode))for(let j=2;j<l.platforms.length-1;j+=2){const index=l.platforms[j].checkpoint?j+1:j;if(index>=l.platforms.length-1)continue;const p=l.platforms[index];l.hazards.push({x:p.x+p.w*.55,y:p.y-(mode==='stealth'?80:mode==='lasers'?65:25),baseX:p.x+p.w*.55,baseY:p.y-25,kind:mode==='stealth'?'sentry':mode==='lasers'?'laser':mode==='sled'?'crate':'orb',r:mode==='lasers'?12:19,id:index});}
+ if(mode==='swim')l.air=l.platforms.map((p,j)=>({x:p.x+p.w*.5,y:360+(j%3)*45}));
+ if(mode==='boss')l.stars=[1,2,3].map((j,k)=>({x:l.platforms[j].x+l.platforms[j].w*.5,y:l.platforms[j].y-60,id:k}));
+ return l;
+});}
+
+export function shuffledDays(random=Math.random){const a=Array.from({length:24},(_,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}if(a.every((n,i)=>n===i+1))[a[0],a[23]]=[a[23],a[0]];return a;}
+export function validOrder(order){return Array.isArray(order)&&order.length===24&&new Set(order).size===24&&order.every(n=>Number.isInteger(n)&&n>=1&&n<=24);}

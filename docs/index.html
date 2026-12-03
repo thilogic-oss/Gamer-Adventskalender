@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101f2a">
+  <meta name="description" content="24 Türchen, 24 Spielideen. Finde die Zahlen, klappe die Türen auf und entdecke Dash, Portalrätsel, Zeitreise, Bosskämpfe und kleine Winterwunder.">
+  <title>Gamer Adventskalender · LUMI</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css?v=3">
+</head>
+<body>
+  <canvas id="world" aria-label="Winterliche Spielwelt von LUMI"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <header id="header">
+    <button class="brand" id="homeBtn" aria-label="Zur Startseite"><span class="brand-star">✧</span><span>LUMI<small>GAMER ADVENTSKALENDER</small></span></button>
+    <nav aria-label="Spieloptionen"><button class="icon-btn" id="soundBtn" aria-label="Ton einschalten" title="Ton einschalten"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6"/></svg></button><button class="icon-btn" id="helpBtn" aria-label="Spielanleitung öffnen" title="Spielanleitung">?</button></nav>
+  </header>
+
+  <main id="home" class="screen">
+    <div class="hero">
+      <div class="eyebrow"><span></span> GAMER ADVENTSKALENDER · 24 SPIELWELTEN <span></span></div>
+      <h1>LUMI<span class="title-spark">✦</span></h1>
+      <p class="hero-subtitle">24 Nächte, ein Licht.</p>
+      <p class="hero-copy">Heute ein Sternen-Dash. Morgen ein unmöglicher Raum.<br>24 Türchen. 24 kleine Überraschungen.</p>
+      <button class="primary" id="playBtn"><span class="play-symbol">▷</span> <span id="playLabel">Das Abenteuer beginnt</span></button>
+      <button class="text-btn" id="calendarBtn"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16m-11 4h.01m5 0h.01"/></svg> Die 24 Türchen entdecken</button>
+      <div class="daily-note"><span class="glow-dot"></span><span id="dailyNote">Der Winter wartet auf dich.</span></div>
+    </div>
+    <div class="home-bottom"><span>MIT LIEBE GEBAUT. MIT LICHT GESPIELT.</span><button class="quiet-btn" id="freeBtn">Alle Level ausprobieren</button><span class="keyboard-note">← → &nbsp; Bewegen <i>·</i> Leertaste &nbsp; Springen <i>·</i> E &nbsp; Wunderkraft</span></div>
+  </main>
+
+  <section id="calendar" class="screen hidden" aria-labelledby="calendarTitle">
+    <div class="calendar-heading"><div class="eyebrow">DIE WINTERLICHE WUNDERKAMMER</div><h2 id="calendarTitle">Such ein Türchen. Finde ein Wunder.</h2><p id="calendarSubtitle">Die Zahlen haben sich versteckt. Und hinter jeder wartet eine andere Spielidee.</p></div>
+    <div class="calendar-toolbar"><span id="progressText">0 / 24 Abenteuer erlebt</span><button class="chip" id="modeBtn">Adventsmodus</button></div>
+    <div id="doors" class="doors"></div>
+    <div class="calendar-footer"><button class="text-btn" id="calendarBack">Zurück zum Winter</button><span id="unlockInfo">Jeden Dezembertag öffnet sich um Mitternacht ein neues Türchen.</span></div>
+  </section>
+
+  <section id="gameUI" class="hidden" aria-label="Spielsteuerung">
+    <div class="game-top"><button class="glass-btn" id="backBtn" aria-label="Zum Adventskalender">▦ <span>Türchen</span></button><div class="level-label"><span id="levelNumber">TÜRCHEN 01</span><strong id="levelName">Der erste Funke</strong><small id="stageLabel"></small></div><div class="game-tools"><span id="starCount" aria-label="Gesammelte Sterne">☆ ☆ ☆</span><button class="glass-btn" id="pauseBtn" aria-label="Spiel pausieren">Ⅱ</button></div></div>
+    <div id="levelHint" class="level-hint"></div>
+    <div id="missionHud" class="mission-hud"><span id="genreLabel"></span><strong id="objectiveHud"></strong><span id="specialMeter"></span></div>
+    <div class="game-bottom"><div class="world-indicator"><span id="worldDot"></span><strong id="worldName">MONDLICHT</strong><kbd>E</kbd><span>Licht wechseln</span></div><span class="game-keyboard">A D / ← → &nbsp; Bewegen <i>·</i> Leertaste &nbsp; Doppelsprung <i>·</i> R &nbsp; Neustart</span><span id="timer">0:00</span></div>
+    <div id="touchControls" class="touch-controls"><div><button data-hold="left" aria-label="Nach links laufen">◁</button><button data-hold="right" aria-label="Nach rechts laufen">▷</button></div><div><button data-action="ability" aria-label="Wunderkraft einsetzen">E</button><button data-action="jump" aria-label="Springen">⇧</button></div></div>
+    <div id="stageTrack"><span id="stageFill"></span></div>
+    <div id="puzzleTools"><button class="glass-btn" id="roomUndo" aria-label="Letzten Rätselzug rückgängig machen">Z · Zurück</button><button class="glass-btn" id="roomHint" aria-label="Rätseltipp anzeigen">T · Tipp</button><button class="glass-btn" id="roomReset" aria-label="Diesen Raum neu beginnen">R · Raum neu</button></div>
+    <div id="puzzlePad"><button data-puzzle-dir="up" aria-label="Ein Feld nach oben">△</button><button data-puzzle-dir="left" aria-label="Ein Feld nach links">◁</button><button data-action="ability" aria-label="Interagieren">E</button><button data-puzzle-dir="right" aria-label="Ein Feld nach rechts">▷</button><button data-puzzle-dir="down" aria-label="Ein Feld nach unten">▽</button></div>
+  </section>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button id="modalClose" class="modal-close icon-btn" aria-label="Schließen">×</button><div class="modal-star">✧</div><div id="modalEyebrow" class="eyebrow">EIN KLEINER WEGWEISER</div><h2 id="modalTitle">Trag das Licht weiter.</h2><div id="modalBody"></div><div id="modalActions" class="modal-actions"></div></div></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.mjs?v=3"></script>
+</body>
+</html>
