@@ -40,3 +40,13 @@ body[data-screen="calendar"] #header{background:linear-gradient(#0b1c25f5 50%,#0
 @media(max-width:600px){#stageLabel{font-size:10px;margin-top:7px;line-height:1.3;letter-spacing:0;max-width:210px}.level-label strong{font-size:16px}.game-top{align-items:flex-start}.mission-hud{top:114px}.level-hint{top:169px}.mission-hud strong{font-size:10px}#stageTrack{left:20px;right:20px;bottom:141px}body[data-playtype="puzzle"] #puzzlePad{display:grid}body[data-playtype="puzzle"] #puzzleTools{bottom:229px;gap:7px}#puzzleTools .glass-btn{font-size:11px;padding:9px 10px}body[data-playtype="puzzle"] .level-hint{font-size:11px;line-height:1.5}body[data-playtype="puzzle"] .world-indicator strong{font-size:10px}body[data-playtype="puzzle"] .world-indicator kbd{display:none}}
 @media(max-height:600px) and (min-width:601px){#stageLabel{font-size:9px;margin-top:4px}.mission-hud{top:87px}.level-hint{top:136px}.level-label strong{font-size:18px}body[data-playtype="puzzle"] .level-hint{display:none}body[data-playtype="puzzle"] #puzzleTools{top:145px;bottom:auto;left:auto;right:15px;transform:none;flex-direction:column}body[data-playtype="puzzle"] #puzzlePad{left:15px;transform:none;bottom:56px;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,34px);gap:3px}#puzzleTools .glass-btn{padding:8px 10px;font-size:11px}#stageTrack{bottom:42px}}
 .toast{pointer-events:none}
+
+/* The full game name stays readable on narrow screens. */
+.brand{font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:.12em}
+.brand small{font-size:.875rem;letter-spacing:.07em;margin-top:6px;color:#c3d1cc}
+.hero h1.game-title{font-size:clamp(2rem,7.8vw,7.25rem);letter-spacing:.01em;line-height:1.04;margin:22px 0 16px;font-weight:400}
+.game-title-kicker{display:block;font:500 clamp(1.6rem,3.8vw,3rem)/1.3 Jost,system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;margin-bottom:8px}
+.game-title-kicker>span{display:inline-block;font:20px Georgia,serif;color:var(--gold);vertical-align:middle;letter-spacing:0;margin-left:4px}
+.game-title-name{display:block}
+@media(max-width:600px){.hero .eyebrow{letter-spacing:1.5px}.brand{gap:8px}.brand small{font-size:.8rem;letter-spacing:.035em}.hero h1.game-title{margin-top:24px}.game-title-kicker{margin-bottom:10px}}
+@media(max-height:600px) and (min-width:601px){.hero h1.game-title{font-size:clamp(2.5rem,6.8vw,4.5rem);margin:12px 0 8px}.game-title-kicker{font-size:1.4rem;margin-bottom:2px}}

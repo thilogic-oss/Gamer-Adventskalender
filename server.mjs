@@ -14,4 +14,4 @@ http.createServer(async (req,res) => {
     const body = await readFile(file);
     res.writeHead(200,{'Content-Type':types[path.extname(file)] || 'application/octet-stream','Cache-Control':'no-cache'}).end(body);
   } catch {res.writeHead(404).end('Nicht gefunden');}
-}).listen(port,'127.0.0.1',() => console.log(`LUMI: http://localhost:${port}`));
+}).listen(port,'127.0.0.1',() => console.log(`Gamer Adventskalender: http://localhost:${port}`));

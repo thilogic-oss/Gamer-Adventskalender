@@ -1,4 +1,4 @@
-# Gamer Adventskalender · LUMI
+# Gamer Adventskalender
 
 [Direkt im Browser spielen](https://thilogic-oss.github.io/Gamer-Adventskalender/)
 
@@ -10,7 +10,7 @@ Mit Node.js im Projektordner `npm start` ausführen und http://localhost:4178 ö
 
 ## Ein Kalender zum Suchen und Öffnen
 
-Die Zahlen 1–24 werden zufällig verteilt. Die Anordnung wird gespeichert und bleibt danach gleich. Türen haben sichtbare Rahmen, Scharniere, Griffe und eine animierte Klappe. Beim ersten Öffnen erscheint eine Einführung zur jeweiligen Spielidee. Die Klappe bleibt dauerhaft offen und zeigt eine Miniaturwelt; der Inhalt geschlossener Türen wird auch für Screenreader verborgen. Bereits geöffnete Türchen lassen sich direkt erneut spielen.
+Die Zahlen 1–24 werden zufällig verteilt. Die Anordnung wird gespeichert und bleibt danach gleich. Türen haben sichtbare Rahmen, Scharniere, Griffe und eine animierte Klappe. Beim ersten Öffnen erscheint eine Einführung zur jeweiligen Spielidee. Die Klappe zeigt nach dem Öffnen eine Miniaturwelt. Im offenen Modus kannst du auch zukünftige Tage spielen. Beim Wechsel in den Adventsmodus schließen diese wieder, bis ihr Datum erreicht ist; gespeicherte Fortschritte und die Anordnung bleiben erhalten. Verfügbare Tage bleiben offen; der Inhalt geschlossener Türen wird auch für Screenreader verborgen. Bereits geöffnete Türchen lassen sich direkt erneut spielen.
 
 Im Dezember werden die Tage nach `Europe/Berlin` freigeschaltet. Am 1. Dezember ist Tag 1 verfügbar, am 24. alle 24. Außerhalb des Dezembers bleibt Tag 1 als Vorschau offen. „Alle Level ausprobieren“ aktiviert jederzeit freies Spielen. Der Kalender aktualisiert sich bei offenem Tab innerhalb von 15 Sekunden nach Mitternacht.
 
@@ -45,7 +45,7 @@ Die Tage umfassen Dash-Siegel, verbundene Portalpaare, Lawinenflucht, umkehrbare
 
 ## Prüfen und weiterentwickeln
 
-`npm test` führt 133 Prüfungen aus: Kalender, Anordnung, Spielfigur und Kollisionen, Tagesfähigkeiten, Missionsbedingungen, Checkpoints, Bossprojektile, Sprunggeometrie der langen Expeditionen, alle 15 Rätsel-Lösungswege, komplette Rätsel-Abenteuer einschließlich Raumwechsel, Rückgängig, Hinweise und gespeicherte Zwischenstände. Geometrietests isolieren Gegner und zeitabhängige Hindernisse; die Mechaniktests prüfen diese getrennt. Die Lösungswege sind ausführbare Aktionsfolgen, keine bloßen Erfolgsschalter. Der optionale Helfer `node scripts/solve-puzzles.mjs` kann diese erneut suchen. Ein vollständiger menschlicher Durchlauf aller langen Missionen wurde nicht durchgeführt.
+`npm test` führt 137 Prüfungen aus: Kalender, Moduswechsel mit zukünftigen Türchen und erhaltenen Spielständen, Anordnung, Spielfigur und Kollisionen, Tagesfähigkeiten, Missionsbedingungen, Checkpoints, Bossprojektile, Sprunggeometrie der langen Expeditionen, alle 15 Rätsel-Lösungswege, komplette Rätsel-Abenteuer einschließlich Raumwechsel, Rückgängig, Hinweise und gespeicherte Zwischenstände. Geometrietests isolieren Gegner und zeitabhängige Hindernisse; die Mechaniktests prüfen diese getrennt. Die Lösungswege sind ausführbare Aktionsfolgen, keine bloßen Erfolgsschalter. Der optionale Helfer `node scripts/solve-puzzles.mjs` kann diese erneut suchen. Ein vollständiger menschlicher Durchlauf aller langen Missionen wurde nicht durchgeführt.
 
 `dist/campaign.mjs` erweitert die Action-Tage zu Expeditionen; `dist/puzzles-data.mjs` enthält die 15 Räume. `dist/puzzle-engine.mjs` und `dist/puzzle-renderer.mjs` bilden die eigenständige Rätsel-Spielart. `dist/engine.mjs` enthält die Platformer-Physik. Die ursprünglichen und kurzen Routen bleiben in `dist/levels.mjs` für Regressionstests erhalten. Die optionale Google-Schrift hat lokale Fallbacks. Ton startet ausschließlich nach Klick auf den Tonknopf.
 
