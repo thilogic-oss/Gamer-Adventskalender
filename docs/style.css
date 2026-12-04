@@ -50,3 +50,11 @@ body[data-screen="calendar"] #header{background:linear-gradient(#0b1c25f5 50%,#0
 .game-title-name{display:block}
 @media(max-width:600px){.hero .eyebrow{letter-spacing:1.5px}.brand{gap:8px}.brand small{font-size:.8rem;letter-spacing:.035em}.hero h1.game-title{margin-top:24px}.game-title-kicker{margin-bottom:10px}}
 @media(max-height:600px) and (min-width:601px){.hero h1.game-title{font-size:clamp(2.5rem,6.8vw,4.5rem);margin:12px 0 8px}.game-title-kicker{font-size:1.4rem;margin-bottom:2px}}
+
+.mission-hud.pressure-warning{border-color:#f6a0cc;background:#472338ee;box-shadow:0 0 22px #e888b433}.mission-hud.pressure-warning>span:last-child{color:#ffd2e6}
+
+/* Leave the ceiling lane clear in the gravity chase. */
+body[data-playtype="gravity"] .mission-hud{top:auto;bottom:88px}
+body[data-playtype="gravity"] .level-hint{display:none}
+@media(max-width:600px){body[data-playtype="gravity"] .mission-hud{top:114px;bottom:auto}}
+@media(max-height:600px) and (min-width:601px){body[data-playtype="gravity"] .mission-hud{top:auto;bottom:48px}}

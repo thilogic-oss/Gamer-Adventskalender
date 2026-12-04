@@ -1,4 +1,5 @@
-import {PUZZLE_ROOMS,PUZZLE_META} from './puzzles-data.mjs?v=3';
+import {PUZZLE_ROOMS,PUZZLE_META} from './puzzles-data.mjs?v=3.2';
+import {createGravityCampaign} from './gravity-level.mjs?v=3.2';
 const shapes=[[0,-45,-85,-30,0,-80,-130,-65,-10,-70,-115,-40,0,-60,-100,0],[0,-80,-30,-120,-50,-145,-75,-20,-100,-50,-140,-65,0,-80,-35,0],[0,-60,-125,-70,-135,-50,-110,-25,-90,-145,-70,-10,-75,-120,-55,0],[0,-95,-40,-135,-75,-155,-90,-25,-115,-55,-145,-80,-20,-100,-45,0]];
 const names={dash:['Der Funke','Kristallhöhen','Der blaue Grat','Sternenbahnhof'],chase:['Das erste Grollen','Die enge Schlucht','Über den Eisgrat','Die rettende Hütte'],gravity:['Ein anderer Himmel','Die Deckenbibliothek','Die verkehrte Brücke','Zurück zur Erde'],sled:['Die Talstation','Die Kurven von Frostbach','Der lange Sprung','Die letzte Abfahrt'],rewind:['Die erste Minute','Der Uhrmacherpfad','Die gestohlenen Stunden','Das große Pendel'],pogo:['Die Vorhut','Ein hüpfender Umweg','Der Turm der Garde','Die letzte Wachstube'],blaster:['Die Schneeballwiese','Ziele im Zuckerdorf','Die rote Kristallfabrik','Der verschneite Heimweg'],glide:['Der erste Aufwind','Die große Wolkenschlucht','Auf dem Rücken des Windes','Der Hafen der Wale'],rhythm:['Das leise Intro','Die Strophenbrücke','Das wilde Zwischenspiel','Der letzte Refrain'],grapple:['Die ersten Anker','Das schwebende Tal','Die langen Ketten','Ein Griff nach Hause'],stealth:['Der schlafende Garten','Die patrouillierende Brücke','Das Mondmünzenviertel','Der lautlose Ausgang'],ice:['Die dünne Kante','Wege, die es noch nicht gibt','Vier Portionen Winter','Die letzte Eisbrücke'],boss:['Der königliche Vorhof','Die Kristallwache','Der gefrorene Hof','Der Saal der Schneekrone'],firefly:['Sechs verlorene Lichter','Das Funkeln im Wald','Die Glühwürmchenschlucht','Ein ganzes Sternenvolk'],swim:['Unter dem ersten Eis','Die Blasengärten','Das tiefe Perlenriff','Die Winterquelle'],dark:['Die erste Fackel','Der verschluckte Wald','Schatten am alten Weg','Die Nacht wird heller'],finale:['Das letzte Paket','Ein Wunsch im Schnee','Mit Sternen schwingen','Das Fest erwacht','Die letzte Schneekrone']};
 names.descent=['Das obere Glockenwerk','Die hängenden Gärten','Die verlorene Tiefe','Der Grund des Winters'];
@@ -7,6 +8,7 @@ const objectKinds={dash:'seal',rewind:'spring',blaster:'target',stealth:'coin',s
 const itemNames={seal:'Kristallsiegel',spring:'Uhrfedern',target:'Kristallziele',coin:'Mondmünzen',pearl:'Perlen',beacon:'Leuchtfeuer',bell:'Glocken',rune:'Runen',windbell:'Windglocken',firefly:'Glühwürmchen'};
 export function createCampaign(short){return short.map(original=>{
  const kind=original.mode;
+ if(kind==='gravity')return createGravityCampaign(original);
  if(PUZZLE_ROOMS[kind])return {...original,...PUZZLE_META[kind],mode:'puzzle',puzzleKind:kind,rooms:PUZZLE_ROOMS[kind],platforms:[],objects:[],hazards:[],anchors:[],portals:[],plates:[],boss:null,sections:[],width:1060,height:720,objective:'Löse drei aufeinander aufbauende Rätselräume und erreiche ihre Ausgänge.',durationHint:'3 Rätselräume · Mit Rückgängig und gestuften Tipps',stars:[0,1,2].map(id=>({id,x:40+id*40,y:40}))};
  const l={...original,sections:[],platforms:[],objects:[],hazards:[],anchors:[],portals:[],plates:[],barriers:[],ceilings:[],updrafts:[],air:[],boss:null,stars:[],wind:0,height:720,edition:3};
  const vertical=['tower','descent'].includes(kind),sectionCount=kind==='finale'?5:4,perSection=vertical?12:16;
@@ -24,7 +26,6 @@ export function createCampaign(short){return short.map(original=>{
   const slice=l.platforms.slice(first),last=slice.at(-1),section={index:s,name:sectionName,total:sectionCount,first,last:last.id,startX:sectionStart,endX:edge,startY:slice[0].y,endY:last.y,biome:slice[0].biome};l.sections.push(section);
   const object=(j,objKind)=>{const p=slice[j];return {x:p.x+p.w*.5,y:p.y-32,kind:objKind,id:objectId++,section:s};};
   if(objectKinds[kind])for(const j of vertical?[3,7,10]:[3,8,12])l.objects.push(object(j,objectKinds[kind]));
-  if(kind==='gravity'){l.objects.push({...object(3,'rune'),y:190},object(12,'rune'));l.ceilings.push({x:slice[0].x-10,y:145,w:last.x+last.w-slice[0].x+20,section:s});}
   if(kind==='boss'&&s<sectionCount-1)for(const j of [4,11])l.objects.push(object(j,'target'));
   if(kind==='glide'){l.objects.push(object(6,'windbell'),object(12,'windbell'));for(const p of slice.slice(0,-1))l.updrafts.push({x:p.x+p.w+90,y:100,w:75,h:590});}
   if(kind==='firefly')for(const j of [2,4,6,9,11,13])l.objects.push(object(j,'firefly'));

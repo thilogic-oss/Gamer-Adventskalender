@@ -23,4 +23,6 @@ test('the long boss mission needs its outposts as well as a tougher boss',()=>{
 function reachable(level,index){const a=level.platforms[index],b=level.platforms[index+1];const isolated={...level,mode:'geometry',boss:null,objects:[],hazards:[],anchors:[],stars:[],barriers:[],platforms:level.platforms.map(p=>({...p,special:p.special==='r'?'':p.special}))};
  for(const delay of [-2,-1,.12,.25,.38,.5,.62])for(const fraction of [.15,.4,.7,.9]){const g=new Game(isolated);Object.assign(g.player,{x:a.x+a.w*fraction-12,y:a.y-37,vx:0,vy:0,grounded:true,standing:index});g.invulnerable=100;if(delay!==-2)g.jump();let second=false;for(let n=0;n<400;n++){const dx=b.x+b.w*.5-12-g.player.x;if(delay>=0&&!second&&n*dt>=delay){g.jump();second=true;}g.step(dt,{right:dx>8,left:dx< -8});if(g.player.standing===index+1)return true;if(g.deaths)break;}}return false;
 }
-for(const l of LEVELS.filter(l=>l.mode!=='puzzle'))test(`long expedition jump geometry: ${l.id} ${l.mode}`,()=>{for(let i=0;i<l.platforms.length-1;i++)assert.ok(reachable(l,i),`${l.id}: ${i} → ${i+1}`);});
+// Gravity has deliberate floor gaps that require its ceiling route; its full
+// playable route, including pressure and hazards, is exercised in gravity.test.
+for(const l of LEVELS.filter(l=>!['puzzle','gravity'].includes(l.mode)))test(`long expedition jump geometry: ${l.id} ${l.mode}`,()=>{for(let i=0;i<l.platforms.length-1;i++)assert.ok(reachable(l,i),`${l.id}: ${i} → ${i+1}`);});
