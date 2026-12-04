@@ -1,3 +1,4 @@
+import {MASTER_PUZZLES} from './master-puzzles.mjs?v=4';
 const V=(x,a,b)=>Array.from({length:b-a+1},(_,i)=>[x,a+i]);
 const H=(y,a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,y]);
 function room(title,w,h,walls,items,extra={}){
@@ -41,3 +42,5 @@ export const PUZZLE_META={
  echo:{genre:'Zwei-Füchse-Rätsel',ability:'Fuchs wechseln',intro:'Zwei Füchse teilen sich einen Gedanken. Durch drei Spiegelkammern kommt ihr nur, wenn einer auch einmal auf den anderen wartet.',tip:'WASD / Pfeile bewegen. E wechselt zwischen Lumi und seinem Echo. Aktiviere Plattenpaare gleichzeitig. Bereits gelöste Paare bleiben offen. Z: Rückgängig.'},
  lasers:{genre:'Spiegel- und Lichträtsel',ability:'Benachbarten Spiegel drehen',intro:'Im Observatorium ist der Morgen falsch abgebogen. Drei Kammern voller Spiegel warten darauf, dass du das Licht nach Hause leitest.',tip:'WASD / Pfeile bewegen. E dreht einen benachbarten Spiegel. Leite jede Lichtfarbe zum passenden Empfänger. Strahlen sind hier ungefährlich. Z: Rückgängig. T: Tipp.'}
 };
+
+for(const [kind,master] of Object.entries(MASTER_PUZZLES)){PUZZLE_ROOMS[kind].forEach((room,i)=>{room.starSlot=i<2?i:null;if(i===2)room.map=room.map.map(row=>row.replaceAll('*','.'));});PUZZLE_ROOMS[kind].push(master);PUZZLE_META[kind].intro+=' Eine vierte Meisterkammer verbindet die Regeln zu einer letzten Prüfung.';}

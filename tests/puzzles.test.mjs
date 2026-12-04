@@ -8,10 +8,10 @@ const solutions=JSON.parse(readFileSync(new URL('./fixtures/puzzle-solutions.jso
 for(const [kind,rooms] of Object.entries(PUZZLE_ROOMS))for(const [i,room] of rooms.entries())test(`complete playable solution: ${kind} room ${i+1}`,()=>{
  const b=new PuzzleBoard(room,kind);assert.ok(room.map.every(row=>row.length===b.w));assert.equal(b.won,false);assert.ok(solutions[`${kind}-${i}`]?.length>=15);for(const action of solutions[`${kind}-${i}`])b.apply(action);assert.equal(b.isSolved,true);assert.equal(b.won,true);
 });
-for(const kind of Object.keys(PUZZLE_ROOMS))test(`all three ${kind} rooms can be completed through the live game API`,()=>{
+for(const kind of Object.keys(PUZZLE_ROOMS))test(`all four ${kind} rooms can be completed through the live game API`,()=>{
  let wins=0,saves=0;const level=LEVELS.find(l=>l.puzzleKind===kind),g=new PuzzleGame(level,{win:()=>wins++,checkpoint:()=>saves++});
- for(let i=0;i<3;i++){assert.equal(g.roomIndex,i);for(const action of solutions[`${kind}-${i}`]){assert.equal(g.finished,false);g.perform(action);for(let n=0;n<18;n++)g.step(1/120);}}
- assert.equal(wins,1);assert.equal(saves,2);assert.equal(g.finished,true);assert.ok(g.elapsed>12);g.step(1);assert.equal(wins,1);
+ for(let i=0;i<level.rooms.length;i++){assert.equal(g.roomIndex,i);for(const action of solutions[`${kind}-${i}`]){assert.equal(g.finished,false);g.perform(action);for(let n=0;n<18;n++)g.step(1/120);}}
+ assert.equal(wins,1);assert.equal(saves,level.rooms.length-1);assert.equal(g.finished,true);assert.ok(g.elapsed>12);g.step(1);assert.equal(wins,1);
 });
 test('undo restores the exact board; reset keeps previously completed rooms',()=>{
  const g=new PuzzleGame(LEVELS[1]);const state=g.board.snapshot();g.perform('R');assert.notDeepEqual(g.board.snapshot(),state);g.undo();assert.deepEqual(g.board.snapshot(),state);

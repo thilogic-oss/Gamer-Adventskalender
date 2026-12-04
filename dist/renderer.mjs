@@ -1,7 +1,7 @@
-import {BIOMES} from './levels.mjs?v=3.2';
-import {drawSet,drawEntities} from './adventure-renderer.mjs?v=3.2';
-import {drawPuzzle} from './puzzle-renderer.mjs?v=3.2';
-import {drawCampaign} from './campaign-renderer.mjs?v=3.2';
+import {BIOMES} from './levels.mjs?v=4';
+import {drawSet,drawEntities} from './adventure-renderer.mjs?v=4';
+import {drawPuzzle} from './puzzle-renderer.mjs?v=4';
+import {drawCampaign} from './campaign-renderer.mjs?v=4';
 const TAU=Math.PI*2;
 const noise=n=>{const f=Math.sin(n*127.1+311.7)*43758.5453;return f-Math.floor(f);};
 export class Renderer{

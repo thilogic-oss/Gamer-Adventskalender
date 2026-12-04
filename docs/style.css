@@ -58,3 +58,13 @@ body[data-playtype="gravity"] .mission-hud{top:auto;bottom:88px}
 body[data-playtype="gravity"] .level-hint{display:none}
 @media(max-width:600px){body[data-playtype="gravity"] .mission-hud{top:114px;bottom:auto}}
 @media(max-height:600px) and (min-width:601px){body[data-playtype="gravity"] .mission-hud{top:auto;bottom:48px}}
+
+/* New encounters keep their playing area clear; instructions live in the briefing. */
+body[data-rules-edition="4"][data-playtype="platformer"] .level-hint{display:none}
+body[data-rules-edition="4"][data-playtype="platformer"] .mission-hud{top:auto;bottom:88px}
+@media(max-width:600px){body[data-rules-edition="4"][data-playtype="platformer"] .mission-hud{top:114px;bottom:auto}}
+@media(max-height:600px) and (min-width:601px){body[data-rules-edition="4"][data-playtype="platformer"] .mission-hud{top:auto;bottom:48px}}
+
+/* Notifications leave missions and touch controls unobstructed. */
+.toast{top:104px;bottom:auto;left:auto;right:24px;transform:none;max-width:300px;text-align:left}
+@media(max-width:600px){.toast{top:auto;bottom:10px;left:50%;right:auto;transform:translateX(-50%);max-width:92vw;width:max-content;padding:9px 13px;font-size:11px;line-height:1.4;text-align:center}}

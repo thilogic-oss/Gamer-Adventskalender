@@ -1,5 +1,5 @@
-import {remixLevels} from './adventures.mjs?v=3.2';
-import {createCampaign} from './campaign.mjs?v=3.2';
+import {remixLevels} from './adventures.mjs?v=4';
+import {createCampaign} from './campaign.mjs?v=4';
 export const BIOMES = [
   {name:'Der Dämmerwald',sky:['#0b1c2b','#294d59'],mountain:'#25434f',pine:'#112f3a',accent:'#8ed5d9',ground:'#355565'},
   {name:'Die Glasgärten',sky:['#111e35','#364c70'],mountain:'#344466',pine:'#1c2d4b',accent:'#b5bdf5',ground:'#4c597a'},
